@@ -114,3 +114,36 @@ ENDIF.
           (assignment
             left: (identifier)
             right: (identifier)))))))
+
+=================================================================================
+[ ABAP - Program Flow Logic / Control Structures / IF ] Condition in brackets with no blank inside
+=================================================================================
+IF (year MOD 4 = 0 AND year MOD 100 <> 0) OR year MOD 400 = 0.
+  result = abap_true.
+ENDIF.
+---
+
+(source
+  (if_statement
+    condition: (logical_expression
+      left: (parenthesized_expression
+        (logical_expression
+          left: (comparison_expression
+            left: (arithmetic_expression
+              left: (identifier)
+              right: (number))
+            right: (number))
+          right: (comparison_expression
+            left: (arithmetic_expression
+              left: (identifier)
+              right: (number))
+            right: (number))))
+      right: (comparison_expression
+        left: (arithmetic_expression
+          left: (identifier)
+          right: (number))
+        right: (number)))
+    consequence: (statement_block
+      (assignment
+        left: (identifier)
+        right: (identifier)))))

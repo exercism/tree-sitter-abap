@@ -9362,17 +9362,8 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_immediate_identifier"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "_sql_expression"
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "_sql_expression"
             },
             {
               "type": "REPEAT1",
@@ -24579,23 +24570,27 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "_immediate_identifier"
+                "name": "identifier"
               },
               {
                 "type": "SYMBOL",
-                "name": "_chained_identifier"
+                "name": "_contextual_identifier"
               },
               {
                 "type": "SYMBOL",
-                "name": "_immediate_field_symbol"
+                "name": "component_selection"
               },
               {
                 "type": "SYMBOL",
-                "name": "_immediate_string_literal"
+                "name": "field_symbol"
               },
               {
                 "type": "SYMBOL",
-                "name": "_immediate_number"
+                "name": "string_literal"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "number"
               }
             ]
           }
@@ -24603,8 +24598,12 @@
         {
           "type": "IMMEDIATE_TOKEN",
           "content": {
-            "type": "STRING",
-            "value": ")"
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "STRING",
+              "value": ")"
+            }
           }
         }
       ]
@@ -47450,6 +47449,19 @@
         },
         "named": false,
         "value": "initial"
+      }
+    },
+    "_kw_,": {
+      "type": "FIELD",
+      "name": "keyword",
+      "content": {
+        "type": "ALIAS",
+        "content": {
+          "type": "PATTERN",
+          "value": "(?i),"
+        },
+        "named": false,
+        "value": ","
       }
     },
     "_kw_eq": {

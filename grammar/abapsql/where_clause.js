@@ -159,7 +159,7 @@ module.exports = {
   sql_operand_list: $ =>
     gen.parenthesized(
       seq(
-        choice($._immediate_identifier, $._sql_expression),
+        $._sql_expression,
         repeat1(seq(",", $._sql_expression)),
       ),
     ),

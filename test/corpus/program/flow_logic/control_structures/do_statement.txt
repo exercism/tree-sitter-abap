@@ -107,3 +107,23 @@ ENDDO.
         (catch_clause
           (catch_exception_list
             (identifier)))))))
+
+=================================================================================
+[ ABAP - Program Flow Logic / Control Structures / DO ] Parenthesized count
+=================================================================================
+DO ( n - 1 ) TIMES.
+  text = 'it''s'.
+ENDDO.
+---
+
+(source
+  (do_statement
+    (times_spec
+      (parenthesized_expression
+        (arithmetic_expression
+          (identifier)
+          (number))))
+    (statement_block
+      (assignment
+        (identifier)
+        (string_literal)))))

@@ -1,5 +1,25 @@
 module.exports = {
   /**
+   * WRITE [/] dobj [format_options].
+   *
+   * Writes to the classic list. Only the line break and the format options
+   * are covered, not the position and length additions.
+   *
+   * @see https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABAPWRITE-.html
+   */
+  write_statement: $ => seq(gen.chainable("write", $.write_spec), "."),
+
+  write_spec: $ =>
+    choice(
+      seq(
+        optional(field("new_line", "/")),
+        field("source", $._contextual_expression),
+        repeat($.__format_option),
+      ),
+      field("new_line", "/"),
+    ),
+
+  /**
    * WRITE {source|(source_name)} TO destination
    *      [format_options].
    *

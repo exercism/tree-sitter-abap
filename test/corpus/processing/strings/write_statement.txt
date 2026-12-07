@@ -1,0 +1,23 @@
+=================================================================================
+[ ABAP - Processing Internal Data / Strings and Bytes / WRITE ] Simple
+=================================================================================
+WRITE / result.
+---
+
+(source
+  (write_statement
+    (write_spec
+      (identifier))))
+
+=================================================================================
+[ ABAP - Processing Internal Data / Strings and Bytes / WRITE ] Chained
+=================================================================================
+WRITE: / 'a', b.
+---
+
+(source
+  (write_statement
+    (write_spec
+      (string_literal))
+    (write_spec
+      (identifier))))

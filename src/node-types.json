@@ -1026,6 +1026,10 @@
         "named": true
       },
       {
+        "type": "write_statement",
+        "named": true
+      },
+      {
         "type": "write_to_statement",
         "named": true
       }
@@ -2507,7 +2511,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "_contextual_expression",
             "named": true
           }
         ]
@@ -2627,7 +2631,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "_contextual_expression",
             "named": true
           }
         ]
@@ -3054,6 +3058,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           },
           {
@@ -4181,7 +4189,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "_contextual_expression",
             "named": true
           },
           {
@@ -7309,11 +7317,11 @@
         "required": true,
         "types": [
           {
-            "type": "arithmetic_expression",
+            "type": "_contextual_expression",
             "named": true
           },
           {
-            "type": "expression",
+            "type": "arithmetic_expression",
             "named": true
           },
           {
@@ -7322,6 +7330,10 @@
           },
           {
             "type": "literal",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           },
           {
@@ -7394,6 +7406,10 @@
           },
           {
             "type": "literal",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           },
           {
@@ -7493,6 +7509,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           }
         ]
@@ -19834,6 +19854,10 @@
             "named": true
           },
           {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
             "type": "table_body_access",
             "named": true
           },
@@ -22924,6 +22948,10 @@
             "named": true
           },
           {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
             "type": "table_body_access",
             "named": true
           },
@@ -22985,6 +23013,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           },
           {
@@ -23116,7 +23148,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "_contextual_expression",
             "named": true
           },
           {
@@ -23532,7 +23564,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "_contextual_expression",
             "named": true
           }
         ]
@@ -24894,6 +24926,10 @@
             "named": true
           },
           {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
             "type": "table_body_access",
             "named": true
           },
@@ -25010,6 +25046,10 @@
             "named": true
           },
           {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
             "type": "table_body_access",
             "named": true
           },
@@ -25051,6 +25091,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           },
           {
@@ -27598,11 +27642,11 @@
         "required": true,
         "types": [
           {
-            "type": "declaration_expression",
+            "type": "_contextual_expression",
             "named": true
           },
           {
-            "type": "expression",
+            "type": "declaration_expression",
             "named": true
           }
         ]
@@ -33681,6 +33725,10 @@
             "named": true
           },
           {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
             "type": "table_body_access",
             "named": true
           },
@@ -33732,6 +33780,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           },
           {
@@ -34689,6 +34741,10 @@
             "named": true
           },
           {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
             "type": "table_body_access",
             "named": true
           },
@@ -34766,6 +34822,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           },
           {
@@ -35610,6 +35670,10 @@
           },
           {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           },
           {
@@ -43385,6 +43449,10 @@
             "named": true
           },
           {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
             "type": "table_body_access",
             "named": true
           },
@@ -45701,6 +45769,10 @@
             "named": true
           },
           {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
             "type": "table_body_access",
             "named": true
           },
@@ -46982,6 +47054,132 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "write_spec",
+    "named": true,
+    "fields": {
+      "new_line": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "/",
+            "named": false
+          }
+        ]
+      },
+      "source": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "_contextual_expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "centered",
+          "named": true
+        },
+        {
+          "type": "environment_time_format",
+          "named": true
+        },
+        {
+          "type": "format_currency_spec",
+          "named": true
+        },
+        {
+          "type": "format_date_spec",
+          "named": true
+        },
+        {
+          "type": "format_decimals_spec",
+          "named": true
+        },
+        {
+          "type": "format_exponent_spec",
+          "named": true
+        },
+        {
+          "type": "format_round_spec",
+          "named": true
+        },
+        {
+          "type": "format_style_spec",
+          "named": true
+        },
+        {
+          "type": "format_unit_spec",
+          "named": true
+        },
+        {
+          "type": "format_using_edit_mask_spec",
+          "named": true
+        },
+        {
+          "type": "format_using_no_edit_mask_spec",
+          "named": true
+        },
+        {
+          "type": "left_justified",
+          "named": true
+        },
+        {
+          "type": "no_grouping",
+          "named": true
+        },
+        {
+          "type": "no_sign",
+          "named": true
+        },
+        {
+          "type": "no_zero",
+          "named": true
+        },
+        {
+          "type": "right_justified",
+          "named": true
+        },
+        {
+          "type": "time_zone_spec",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "write_statement",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "write",
+            "named": false
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "write_spec",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -48882,11 +49080,11 @@
   },
   {
     "type": "number",
-    "named": false
+    "named": true
   },
   {
     "type": "number",
-    "named": true
+    "named": false
   },
   {
     "type": "numbering",

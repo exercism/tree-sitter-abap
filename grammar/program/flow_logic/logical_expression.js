@@ -97,7 +97,7 @@ module.exports = {
    * https://help.sap.com/doc/abapdocu_cp_index_htm/CLOUD/en-US/ABENLOGEXP_COMP.html
    */
   comparison_expression: $ =>
-    makeComparisonExpr($, $.expression, $.expression),
+    makeComparisonExpr($, $._contextual_expression, $._contextual_expression),
   __member_comparison_expression: $ =>
     makeComparisonExpr($, $.itab_comp, $._contextual_expression),
 
@@ -143,7 +143,7 @@ module.exports = {
       choice(
         field("subject", $.function_call),
         seq(
-          field("subject", $.expression),
+          field("subject", $._contextual_expression),
           gen.kw("is"),
           optional(gen.kw("not")),
           gen.kw("initial"),
@@ -161,7 +161,7 @@ module.exports = {
 
   bound_predicate: $ =>
     seq(
-      field("subject", $.expression),
+      field("subject", $._contextual_expression),
       gen.kw("is"),
       optional(gen.kw("not")),
       gen.kw("bound"),
@@ -177,7 +177,7 @@ module.exports = {
 
   instance_of_predicate: $ =>
     seq(
-      field("subject", $.expression),
+      field("subject", $._contextual_expression),
       gen.kw("is"),
       optional(gen.kw("not")),
       gen.kw("instance"),
@@ -187,7 +187,7 @@ module.exports = {
 
   assigned_predicate: $ =>
     seq(
-      field("subject", $.expression),
+      field("subject", $._contextual_expression),
       gen.kw("is"),
       optional(gen.kw("not")),
       gen.kw("assigned"),

@@ -108,7 +108,7 @@ module.exports = {
   into_spec: $ =>
     seq(
       gen.kw("into"),
-      field("work_area", $._result_target),
+      field("work_area", choice($._contextual_identifier, $._result_target)),
     ),
 
   /**

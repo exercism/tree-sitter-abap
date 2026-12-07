@@ -44,6 +44,7 @@ module.exports = {
       field(
         "value",
         choice(
+          $._contextual_identifier,
           $._simple_operand,
           $.constructor_expression,
           $.function_call,
@@ -70,7 +71,10 @@ module.exports = {
           ),
         ),
         "=",
-        field("value", choice($.expression, $.declaration_expression)),
+        field(
+          "value",
+          choice($._contextual_expression, $.declaration_expression),
+        ),
       ),
     ),
 

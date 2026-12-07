@@ -17,7 +17,7 @@ module.exports = {
             field("operator", choice("=", "?=")),
           ),
         ),
-        field("right", $.expression),
+        field("right", $._contextual_expression),
         optional("."),
       ),
     ),

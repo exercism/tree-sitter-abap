@@ -184,6 +184,7 @@ module.exports = grammar({
           $.set_bit_statement,
           $.get_bit_statement,
           $.write_to_statement,
+          $.write_statement,
           $.get_time_statement,
           $.get_timestamp_statement,
           $.convert_timestamp_statement,
@@ -525,6 +526,7 @@ module.exports = grammar({
           $.function_call,
           $.table_expression,
           $.arithmetic_expression,
+          $.parenthesized_expression,
         ),
       ),
 
@@ -679,6 +681,8 @@ module.exports = grammar({
               "exec",
               "sql",
               "endexec",
+              "field",
+              "add",
             ),
           ),
         ),
@@ -692,10 +696,14 @@ module.exports = grammar({
     _immediate_number: $ => alias(token.immediate(NUMBER_REGEX), $.number),
     _immediate_string_literal: $ =>
       alias(
-        choice(token.immediate(/'[^']*'/), token.immediate(/`[^`]*`/)),
+        choice(
+          token.immediate(/'([^']|'')*'/),
+          token.immediate(/`([^`]|``)*`/),
+        ),
         $.string_literal,
       ),
 
-    string_literal: $ => choice(/'[^']*'/, /`[^`]*`/),
+    // A doubled quote inside a literal stands for one quote: 'it''s'.
+    string_literal: $ => choice(/'([^']|'')*'/, /`([^`]|``)*`/),
   },
 });

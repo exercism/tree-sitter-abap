@@ -42,5 +42,10 @@ module.exports = {
    * See https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/ABENEXTENDED_FUNCTIONAL_POSITIONS.html
    */
   __case_operand: $ =>
-    choice($._simple_operand, $.constructor_expression, $.function_call),
+    choice(
+      $._contextual_identifier,
+      $._simple_operand,
+      $.constructor_expression,
+      $.function_call,
+    ),
 };
